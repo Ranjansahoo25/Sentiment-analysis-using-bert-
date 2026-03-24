@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentiment Analysis Project</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(21, 101, 192, 0.9);
+      color: white;
+      width: 100%;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    main {
+      flex-grow: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 420px;
+      padding: 35px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      color: #1565c0;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      border: 2px solid #90caf9;
+      border-radius: 15px;
+      outline: none;
+      font-size: 15px;
+      resize: none;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    textarea:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 10px rgba(21, 101, 192, 0.3);
+    }
+
+    button {
+      background: linear-gradient(135deg, #42a5f5, #1565c0);
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 16px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #64b5f6, #1e88e5);
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #2e7d32;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.5s ease;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      background: rgba(21, 101, 192, 0.9);
+      color: white;
+      width: 100%;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: #bbdefb;
+    }
+
+    /* Decorative floating shapes */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(21, 101, 192, 0.08);
+      animation: float 8s infinite ease-in-out alternate;
+      z-index: 0;
+    }
+
+    .circle.one { width: 120px; height: 120px; top: -30px; right: -40px; }
+    .circle.two { width: 150px; height: 150px; bottom: -50px; left: -50px; }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>🧠 Sentiment Analysis Project</header>
+
+  <main>
+    <div class="card">
+      <div class="circle one"></div>
+      <div class="circle two"></div>
+      
+      <h2>Analyze Your Text</h2>
+      <p>Enter your thoughts below and find out the sentiment behind them!</p>
+
+      <textarea id="textInput" placeholder="Type something like — 'I love this project!'"></textarea>
+      <br>
+      <button onclick="analyzeSentiment()">Analyze Sentiment</button>
+
+      <div id="result" class="result"></div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 <span>Sentiment Analyzer</span> | Created by Kirti Priyadarshani Sethi 🌸
+  </footer>
+
+  <script>
+    function analyzeSentiment() {
+      const text = document.getElementById("textInput").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (text === "") {
+        resultDiv.textContent = "⚠️ Please enter some text!";
+        resultDiv.style.color = "#c62828";
+        resultDiv.classList.add("show");
+        return;
+      }
+
+      // Mock Sentiment (Replace this with real model/API)
+      const sentiments = ["😊 Positive", "😞 Negative", "😐 Neutral"];
+      const randomSentiment = sentiments[Math.floor(Math.random() * sentiments.length)];
+
+      resultDiv.textContent = `Result: ${randomSentiment}`;
+      resultDiv.style.color = randomSentiment.includes("Positive")
+        ? "#2e7d32"
+        : randomSentiment.includes("Negative")
+        ? "#c62828"
+        : "#f9a825";
+
+      resultDiv.classList.add("show");
+    }
+  </script>
+</body>
+</html>
